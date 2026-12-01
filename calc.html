@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>包廂與品飲費用試算｜Oak &amp; Crown 橡木與王冠</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #120e0b;
+      --bg-surface: #1b1511;
+      --bg-card: #221a15;
+      --gold: #c9a25d;
+      --gold-light: #e5c98b;
+      --text-main: #f2ebe1;
+      --text-muted: #b8aa99;
+      --border: rgba(201, 162, 93, 0.25);
+      --radius: 12px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 36px 20px 60px;
+    }
+
+    h1, h2, h3 { font-family: 'Playfair Display', 'Noto Serif TC', serif; }
+
+    .container { max-width: 720px; margin: 0 auto; }
+
+    .back-link {
+      display: inline-block;
+      color: var(--gold-light);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+      transition: background-color 0.2s;
+    }
+
+    .back-link:hover { background-color: rgba(201, 162, 93, 0.12); }
+
+    .page-header { text-align: center; margin-bottom: 32px; }
+    .eyebrow {
+      font-size: 0.82rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 2.1rem; color: var(--gold-light); }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group { margin-bottom: 20px; }
+    label {
+      display: block;
+      color: var(--gold-light);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      padding: 12px 14px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background-color: var(--gold);
+      color: #120e0b;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover { background-color: var(--gold-light); }
+
+    .result-box {
+      margin-top: 28px;
+      padding: 24px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--gold);
+      border-radius: var(--radius);
+      display: none;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(201, 162, 93, 0.2);
+    }
+
+    .result-row:last-of-type { border-bottom: none; }
+
+    .result-value {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold-light);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .tip {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← 返回 Oak &amp; Crown 首頁</a>
+
+    <div class="page-header">
+      <div class="eyebrow">Tasting Calculator</div>
+      <h1>算：包廂與品飲費用試算</h1>
+    </div>
+
+    <div class="card">
+      <div class="form-group">
+        <label for="guests">同行人數（位）</label>
+        <input type="number" id="guests" min="1" max="20" value="4">
+      </div>
+
+      <div class="form-group">
+        <label for="tier">選擇品飲方案</label>
+        <select id="tier">
+          <option value="680">斯貝賽 18 年雪莉單桶（NT$ 680 / 杯）</option>
+          <option value="620">艾雷島 16 年泥煤海風（NT$ 620 / 杯）</option>
+          <option value="540">高地 15 年波本桶原酒（NT$ 540 / 杯）</option>
+          <option value="1280">高地風土三杯品飲組 Flight（NT$ 1,280 / 位）</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="rounds">每人預計品飲杯數／組數</label>
+        <input type="number" id="rounds" min="1" max="10" value="2">
+      </div>
+
+      <button class="btn" onclick="calculate()">立即試算費用</button>
+
+      <div class="result-box" id="resultBox">
+        <div class="result-row">
+          <span>預估總消費金額</span>
+          <span class="result-value" id="totalCost">NT$ 0</span>
+        </div>
+        <div class="result-row">
+          <span>平均每人分攤</span>
+          <span class="result-value" id="perPerson">NT$ 0</span>
+        </div>
+        <p class="tip" id="loungeTip"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calculate() {
+      const guests = Math.max(1, parseInt(document.getElementById('guests').value) || 1);
+      const price = parseInt(document.getElementById('tier').value);
+      const rounds = Math.max(1, parseInt(document.getElementById('rounds').value) || 1);
+
+      const total = guests * price * rounds;
+      const perPerson = Math.round(total / guests);
+
+      document.getElementById('totalCost').textContent = 'NT$ ' + total.toLocaleString();
+      document.getElementById('perPerson').textContent = 'NT$ ' + perPerson.toLocaleString();
+
+      const tipEl = document.getElementById('loungeTip');
+      if (total >= 8000) {
+        tipEl.textContent = '◆ 已達公爵私人包廂低消（NT$ 8,000），可免費預約獨立包廂與侍酒師導覽！';
+      } else {
+        const diff = 8000 - total;
+        tipEl.textContent = '◆ 距離私人包廂低消（NT$ 8,000）還差 NT$ ' + diff.toLocaleString() + '，也可直接於大廳沙龍區品飲。';
+      }
+
+      document.getElementById('resultBox').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

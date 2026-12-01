@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>私人包廂預約單產生器｜Oak &amp; Crown 橡木與王冠</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #120e0b;
+      --bg-surface: #1b1511;
+      --bg-card: #221a15;
+      --gold: #c9a25d;
+      --gold-light: #e5c98b;
+      --text-main: #f2ebe1;
+      --text-muted: #b8aa99;
+      --border: rgba(201, 162, 93, 0.25);
+      --radius: 12px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 36px 20px 60px;
+    }
+
+    h1, h2, h3 { font-family: 'Playfair Display', 'Noto Serif TC', serif; }
+
+    .container { max-width: 720px; margin: 0 auto; }
+
+    .back-link {
+      display: inline-block;
+      color: var(--gold-light);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+    }
+
+    .back-link:hover { background-color: rgba(201, 162, 93, 0.12); }
+
+    .page-header { text-align: center; margin-bottom: 32px; }
+    .eyebrow {
+      font-size: 0.82rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 2.1rem; color: var(--gold-light); }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group { margin-bottom: 18px; }
+    label {
+      display: block;
+      color: var(--gold-light);
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background-color: var(--gold);
+      color: #120e0b;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn:hover { background-color: var(--gold-light); }
+
+    .output-wrap {
+      margin-top: 24px;
+      display: none;
+    }
+
+    .btn-copy {
+      background-color: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      margin-top: 10px;
+    }
+
+    .btn-copy:hover { background-color: rgba(201, 162, 93, 0.15); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← 返回 Oak &amp; Crown 首頁</a>
+
+    <div class="page-header">
+      <div class="eyebrow">Reservation Generator</div>
+      <h1>說明：私人包廂預約單產生器</h1>
+    </div>
+
+    <div class="card">
+      <div class="form-group">
+        <label for="guestName">預約貴賓姓名</label>
+        <input type="text" id="guestName" placeholder="例如：陳先生">
+      </div>
+
+      <div class="form-group">
+        <label for="visitDate">預計造訪日期與時間</label>
+        <input type="text" id="visitDate" placeholder="例如：本週五 20:30">
+      </div>
+
+      <div class="form-group">
+        <label for="partySize">貴賓人數</label>
+        <input type="number" id="partySize" min="1" max="12" value="4">
+      </div>
+
+      <div class="form-group">
+        <label for="stylePref">偏好的威士忌風格</label>
+        <select id="stylePref">
+          <option value="雪莉桶果乾巧克力風味">雪莉桶果乾巧克力風味</option>
+          <option value="艾雷島泥煤煙燻風味">艾雷島泥煤煙燻風味</option>
+          <option value="高地波本桶蜂蜜花香">高地波本桶蜂蜜花香</option>
+          <option value="由侍酒師現場推薦">由侍酒師現場推薦</option>
+        </select>
+      </div>
+
+      <button class="btn" onclick="generateText()">產生預約說明文字</button>
+
+      <div class="output-wrap" id="outputWrap">
+        <label for="outputText" style="margin-top: 16px;">可複製的預約內容：</label>
+        <textarea id="outputText" rows="6" readonly></textarea>
+        <button class="btn btn-copy" onclick="copyText()">一鍵複製文字</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function generateText() {
+      const name = document.getElementById('guestName').value.trim() || '貴賓';
+      const date = document.getElementById('visitDate').value.trim() || '近日晚間';
+      const size = document.getElementById('partySize').value || '4';
+      const style = document.getElementById('stylePref').value;
+
+      const msg = `您好，我想預約【Oak & Crown 橡木與王冠】品飲空間：\n` +
+        `• 預約貴賓：${name}\n` +
+        `• 造訪時間：${date}\n` +
+        `• 預計人數：${size} 位\n` +
+        `• 偏好酒款：${style}\n` +
+        `再麻煩協助確認是否有合適的座位或私人包廂，謝謝！`;
+
+      document.getElementById('outputText').value = msg;
+      document.getElementById('outputWrap').style.display = 'block';
+    }
+
+    function copyText() {
+      const textarea = document.getElementById('outputText');
+      textarea.select();
+      navigator.clipboard.writeText(textarea.value);
+      alert('已複製預約文字！');
+    }
+  </script>
+</body>
+</html>

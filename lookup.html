@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>威士忌風味與產區查詢｜Oak &amp; Crown 橡木與王冠</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #120e0b;
+      --bg-surface: #1b1511;
+      --bg-card: #221a15;
+      --gold: #c9a25d;
+      --gold-light: #e5c98b;
+      --text-main: #f2ebe1;
+      --text-muted: #b8aa99;
+      --border: rgba(201, 162, 93, 0.25);
+      --radius: 12px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 36px 20px 60px;
+    }
+
+    h1, h2, h3 { font-family: 'Playfair Display', 'Noto Serif TC', serif; }
+
+    .container { max-width: 720px; margin: 0 auto; }
+
+    .back-link {
+      display: inline-block;
+      color: var(--gold-light);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+    }
+
+    .back-link:hover { background-color: rgba(201, 162, 93, 0.12); }
+
+    .page-header { text-align: center; margin-bottom: 32px; }
+    .eyebrow {
+      font-size: 0.82rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 2.1rem; color: var(--gold-light); }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    label {
+      display: block;
+      color: var(--gold-light);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-size: 1rem;
+      font-family: inherit;
+      margin-bottom: 24px;
+    }
+
+    .info-panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .info-panel h2 {
+      color: var(--gold-light);
+      font-size: 1.45rem;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .detail-item { margin-bottom: 12px; }
+    .detail-item strong { color: var(--gold); }
+    .detail-item span { color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← 返回 Oak &amp; Crown 首頁</a>
+
+    <div class="page-header">
+      <div class="eyebrow">Flavour &amp; Region Lookup</div>
+      <h1>查：威士忌風味與產區查詢</h1>
+    </div>
+
+    <div class="card">
+      <label for="regionSelect">選擇你想認識的威士忌產區或桶型</label>
+      <select id="regionSelect" onchange="showInfo()">
+        <option value="speyside">斯貝賽 Speyside（雪莉桶經典）</option>
+        <option value="islay">艾雷島 Islay（泥煤與海風）</option>
+        <option value="highland">高地 Highland（波本桶蜂蜜花香）</option>
+        <option value="cask">原酒強度 Cask Strength（未稀釋原酒）</option>
+      </select>
+
+      <div class="info-panel" id="infoPanel">
+        <h2 id="regionTitle"></h2>
+        <div class="detail-item"><strong>香氣特色：</strong><span id="regionAroma"></span></div>
+        <div class="detail-item"><strong>口感與尾韻：</strong><span id="regionPalate"></span></div>
+        <div class="detail-item"><strong>推薦佐酒搭餐：</strong><span id="regionPairing"></span></div>
+        <div class="detail-item"><strong>店內推薦酒款：</strong><span id="regionBottle"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = {
+      speyside: {
+        title: '斯貝賽 Speyside｜華麗優雅的雪莉桶',
+        aroma: '無花果乾、黑巧克力、肉桂、熟成葡萄乾與溫潤橡木氣息。',
+        palate: '酒體圓潤飽滿，入口如絲絨般滑順，帶有太妃糖與堅果的悠長甜韻。',
+        pairing: '70% 以上手工黑巧克力、煙燻鴨胸、陳年切達起司。',
+        bottle: '斯貝賽 18 年雪莉單桶（單杯 NT$ 680）'
+      },
+      islay: {
+        title: '艾雷島 Islay｜狂野深邃的泥煤海風',
+        aroma: '營火煙燻、海鹽焦糖、炙燒柑橘皮與淡淡碘酒礦物感。',
+        palate: '煙燻層次強烈卻不失平衡，尾韻帶有海風鹹韻與溫暖辛香料。',
+        pairing: '藍紋起司、炙燒干貝、鹽烤牛排。',
+        bottle: '艾雷島 16 年泥煤海風（單杯 NT$ 620）'
+      },
+      highland: {
+        title: '高地 Highland｜純淨細緻的波本桶',
+        aroma: '野花蜂蜜、香草莢、烤杏仁與青蘋果的清新果香。',
+        palate: '清爽易飲、層次分明，適合喜歡純淨麥芽甜味的新手與老饕。',
+        pairing: '煙燻鮭魚、堅果塔、法式焦糖布蕾。',
+        bottle: '高地 15 年波本桶原酒（單杯 NT$ 540）'
+      },
+      cask: {
+        title: '原酒強度 Cask Strength｜未經稀釋的靈魂',
+        aroma: '濃郁集中的橡木桶酯香、焦糖布丁與深色漿果氣息。',
+        palate: '酒精濃度較高（約 55%–60%），爆發力強，滴入幾滴山泉水後會綻放更多花果層次。',
+        pairing: '雪茄、高可可含量松露巧克力、風乾火腿。',
+        bottle: '皇家莊園 25 年 Oloroso 雪莉桶（整瓶 NT$ 16,800）'
+      }
+    };
+
+    function showInfo() {
+      const key = document.getElementById('regionSelect').value;
+      const item = data[key];
+      document.getElementById('regionTitle').textContent = item.title;
+      document.getElementById('regionAroma').textContent = item.aroma;
+      document.getElementById('regionPalate').textContent = item.palate;
+      document.getElementById('regionPairing').textContent = item.pairing;
+      document.getElementById('regionBottle').textContent = item.bottle;
+    }
+
+    showInfo();
+  </script>
+</body>
+</html>
