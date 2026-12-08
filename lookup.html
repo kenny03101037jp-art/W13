@@ -104,9 +104,61 @@
     .detail-item { margin-bottom: 12px; }
     .detail-item strong { color: var(--gold); }
     .detail-item span { color: var(--text-muted); }
+    .top-nav {
+      background: rgba(18, 14, 11, 0.92);
+      border-bottom: 1px solid rgba(201, 162, 93, 0.24);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+    .top-nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', 'Noto Serif TC', serif;
+      color: #e5c98b;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .nav-links a {
+      color: #b8aa99;
+      text-decoration: none;
+      font-size: 0.94rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #e5c98b;
+    }
   </style>
 </head>
 <body>
+  <nav class="top-nav">
+    <div class="top-nav-inner">
+      <a href="index.html" class="nav-brand">Oak &amp; Crown</a>
+      <div class="nav-links">
+        <a href="index.html">首頁</a>
+        <a href="booking.html">私人包廂預約</a>
+        <a href="calc.html">費用試算</a>
+        <a href="lookup.html" class="active">風味查詢</a>
+        <a href="member.html">會員專區</a>
+      </div>
+    </div>
+  </nav>
   <div class="container">
     <a href="index.html" class="back-link">← 返回 Oak &amp; Crown 首頁</a>
 

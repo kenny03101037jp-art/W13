@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>會員專區｜Oak &amp; Crown 橡木與王冠</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #120e0b;
+      --bg-surface: #1b1511;
+      --bg-card: #221a15;
+      --gold: #c9a25d;
+      --gold-light: #e5c98b;
+      --text-main: #f2ebe1;
+      --text-muted: #b8aa99;
+      --border: rgba(201, 162, 93, 0.24);
+      --danger: #d96b6b;
+      --radius: 12px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: radial-gradient(circle at top right, #2a1e15 0%, #120e0b 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.7;
+      padding-bottom: 64px;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', 'Noto Serif TC', serif;
+    }
+
+    .top-nav {
+      background: rgba(18, 14, 11, 0.92);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .top-nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', 'Noto Serif TC', serif;
+      color: var(--gold-light);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.94rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold-light);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 880px;
+      margin: 40px auto 0;
+      padding: 0 24px;
+    }
+
+    .page-header {
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+    }
+
+    .page-header h1 {
+      color: var(--gold-light);
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #1a120b;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      background: var(--gold);
+      color: #1a120b;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover { opacity: 0.9; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid rgba(217, 107, 107, 0.45);
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      min-height: 22px;
+    }
+
+    .status-msg.error { color: var(--danger); }
+    .status-msg.ok { color: #8fd19e; }
+
+    .member-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .items-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .item-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .item-title {
+      color: var(--gold-light);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .item-meta {
+      color: var(--gold);
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+
+    .item-note {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="top-nav-inner">
+      <a href="index.html" class="nav-brand">Oak &amp; Crown</a>
+      <div class="nav-links">
+        <a href="index.html">首頁</a>
+        <a href="booking.html">私人包廂預約</a>
+        <a href="calc.html">費用試算</a>
+        <a href="lookup.html">風味查詢</a>
+        <a href="member.html" class="active">會員專區</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>會員專區</h1>
+      <p>登入後可管理您專屬的「橡木與王冠」私人收藏紀錄，資料安全儲存於雲端資料庫，不同帳號互不干涉。</p>
+    </div>
+
+    <!-- 未登入區塊 -->
+    <section id="authSection" class="card">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabLogin">會員登入</button>
+        <button type="button" class="tab-btn" id="tabRegister">註冊新帳號</button>
+      </div>
+
+      <form id="authForm">
+        <div class="field">
+          <label for="username">帳號名稱</label>
+          <input type="text" id="username" required minlength="2" maxlength="32" placeholder="請輸入 2~32 字元帳號">
+        </div>
+        <div class="field">
+          <label for="password">密碼</label>
+          <input type="password" id="password" required minlength="6" placeholder="請輸入至少 6 位數密碼">
+        </div>
+        <button type="submit" class="btn" id="authSubmitBtn">登入</button>
+        <div id="authMsg" class="status-msg"></div>
+      </form>
+    </section>
+
+    <!-- 已登入區塊 -->
+    <section id="memberSection" class="hidden">
+      <div class="card member-bar">
+        <div>
+          <strong style="color: var(--gold-light);">歡迎回來，<span id="currentUser"></span></strong>
+          <div style="color: var(--text-muted); font-size: 0.88rem;">目前僅顯示您個人帳號的收藏紀錄</div>
+        </div>
+        <button type="button" class="btn btn-outline" id="logoutBtn">登出</button>
+      </div>
+
+      <div class="card">
+        <h2 style="color: var(--gold-light); margin-bottom: 16px; font-size: 1.3rem;">新增「橡木與王冠」紀錄</h2>
+        <form id="itemForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="itemName">名字</label>
+              <input type="text" id="itemName" required placeholder="例如：格蘭花格 25 年">
+            </div>
+            <div class="field">
+              <label for="itemCategory">種類</label>
+              <input type="text" id="itemCategory" required placeholder="例如：單一麥芽威士忌 / 雪莉桶">
+            </div>
+            <div class="field">
+              <label for="itemSize">體型</label>
+              <select id="itemSize" required>
+                <option value="標準瓶 (700ml)">標準瓶 (700ml)</option>
+                <option value="分享瓶 (200ml)">分享瓶 (200ml)</option>
+                <option value="品飲杯 (50ml)">品飲杯 (50ml)</option>
+                <option value="大容量 (1000ml+)">大容量 (1000ml+)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="itemNote">備註</label>
+            <textarea id="itemNote" rows="2" placeholder="品飲筆記、開瓶日期或收藏心情（選填）"></textarea>
+          </div>
+          <button type="submit" class="btn">新增紀錄</button>
+          <div id="itemMsg" class="status-msg"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 style="color: var(--gold-light); margin-bottom: 16px; font-size: 1.3rem;">我的「橡木與王冠」清單</h2>
+        <div id="itemsList" class="items-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let authMode = 'login';
+
+    const authSection = document.getElementById('authSection');
+    const memberSection = document.getElementById('memberSection');
+    const tabLogin = document.getElementById('tabLogin');
+    const tabRegister = document.getElementById('tabRegister');
+    const authForm = document.getElementById('authForm');
+    const authSubmitBtn = document.getElementById('authSubmitBtn');
+    const authMsg = document.getElementById('authMsg');
+    const currentUserSpan = document.getElementById('currentUser');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const itemForm = document.getElementById('itemForm');
+    const itemMsg = document.getElementById('itemMsg');
+    const itemsList = document.getElementById('itemsList');
+
+    function setMsg(el, text, isError) {
+      el.textContent = text || '';
+      el.className = 'status-msg ' + (text ? (isError ? 'error' : 'ok') : '');
+    }
+
+    function switchTab(mode) {
+      authMode = mode;
+      tabLogin.classList.toggle('active', mode === 'login');
+      tabRegister.classList.toggle('active', mode === 'register');
+      authSubmitBtn.textContent = mode === 'login' ? '登入' : '註冊並登入';
+      setMsg(authMsg, '', false);
+    }
+
+    tabLogin.addEventListener('click', () => switchTab('login'));
+    tabRegister.addEventListener('click', () => switchTab('register'));
+
+    async function checkSession() {
+      try {
+        const res = await fetch('/api/auth/me');
+        if (res.ok) {
+          const data = await res.json();
+          showMember(data.user);
+        } else {
+          showAuth();
+        }
+      } catch {
+        showAuth();
+      }
+    }
+
+    function showAuth() {
+      authSection.classList.remove('hidden');
+      memberSection.classList.add('hidden');
+      itemsList.innerHTML = '';
+    }
+
+    function showMember(user) {
+      authSection.classList.add('hidden');
+      memberSection.classList.remove('hidden');
+      currentUserSpan.textContent = user.username;
+      loadItems();
+    }
+
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setMsg(authMsg, '處理中...', false);
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const endpoint = authMode === 'login' ? '/api/auth/login' : '/api/auth/register';
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setMsg(authMsg, data.error || '操作失敗', true);
+          return;
+        }
+        authForm.reset();
+        setMsg(authMsg, '', false);
+        showMember(data.user);
+      } catch {
+        setMsg(authMsg, '連線失敗，請確認網路或部署狀態', true);
+      }
+    });
+
+    logoutBtn.addEventListener('click', async () => {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      showAuth();
+    });
+
+    async function loadItems() {
+      itemsList.innerHTML = '<p style="color: var(--text-muted);">載入中...</p>';
+      try {
+        const res = await fetch('/api/items');
+        if (!res.ok) {
+          itemsList.innerHTML = '<p style="color: var(--danger);">無法載入資料，請重新登入。</p>';
+          return;
+        }
+        const data = await res.json();
+        renderItems(data.items || []);
+      } catch {
+        itemsList.innerHTML = '<p style="color: var(--danger);">連線失敗。</p>';
+      }
+    }
+
+    function renderItems(items) {
+      if (items.length === 0) {
+        itemsList.innerHTML = '<p style="color: var(--text-muted);">目前還沒有任何「橡木與王冠」紀錄，快在上方新增一筆吧！</p>';
+        return;
+      }
+      itemsList.innerHTML = '';
+      for (const item of items) {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+
+        const info = document.createElement('div');
+        const title = document.createElement('div');
+        title.className = 'item-title';
+        title.textContent = item.name;
+
+        const meta = document.createElement('div');
+        meta.className = 'item-meta';
+        meta.textContent = `種類：${item.category} ｜ 體型：${item.size}`;
+
+        const note = document.createElement('div');
+        note.className = 'item-note';
+        note.textContent = item.note ? `備註：${item.note}` : '備註：無';
+
+        info.appendChild(title);
+        info.appendChild(meta);
+        info.appendChild(note);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn btn-danger';
+        delBtn.textContent = '刪除';
+        delBtn.addEventListener('click', () => deleteItem(item.id));
+
+        card.appendChild(info);
+        card.appendChild(delBtn);
+        itemsList.appendChild(card);
+      }
+    }
+
+    itemForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setMsg(itemMsg, '儲存中...', false);
+      const payload = {
+        name: document.getElementById('itemName').value.trim(),
+        category: document.getElementById('itemCategory').value.trim(),
+        size: document.getElementById('itemSize').value,
+        note: document.getElementById('itemNote').value.trim()
+      };
+
+      try {
+        const res = await fetch('/api/items', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setMsg(itemMsg, data.error || '新增失敗', true);
+          return;
+        }
+        itemForm.reset();
+        setMsg(itemMsg, '已成功新增！', false);
+        loadItems();
+      } catch {
+        setMsg(itemMsg, '連線失敗，請稍後再試', true);
+      }
+    });
+
+    async function deleteItem(id) {
+      try {
+        const res = await fetch(`/api/items?id=${encodeURIComponent(id)}`, {
+          method: 'DELETE'
+        });
+        if (res.ok) {
+          loadItems();
+        }
+      } catch {
+        // ignore
+      }
+    }
+
+    checkSession();
+  </script>
+</body>
+</html>
