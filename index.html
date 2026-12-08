@@ -453,6 +453,65 @@
       color: var(--text-muted);
       font-size: 0.92rem;
     }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .gallery-item:hover { transform: translateY(-3px); }
+    .gallery-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-caption {
+      padding: 10px 14px;
+      color: var(--gold-light);
+      font-size: 0.9rem;
+    }
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+    }
+    .faq-item summary {
+      color: var(--gold-light);
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-item summary::after {
+      content: '+';
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+    .faq-item[open] summary::after {
+      content: '−';
+    }
+    .faq-item p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -786,6 +845,52 @@
       </div>
     </section>
 
+    <!-- 酒吧實景相簿 -->
+    <section>
+      <div class="section-header">
+        <div class="section-eyebrow">Atmosphere &amp; Space</div>
+        <h2 class="section-title">酒吧實景相簿</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item" data-title="古典威士忌吧台" data-desc="溫潤橡木吧台與超過 200 款單一麥芽威士忌藏酒牆。">
+          <img src="whisky-hero.jpg" alt="古典威士忌吧台">
+          <div class="gallery-caption">古典威士忌吧台</div>
+        </div>
+        <div class="gallery-item" data-title="公爵私人包廂" data-desc="獨立隔音空間，適合 4–8 位貴賓私人聚會或商務品飲。">
+          <img src="whisky-lounge.jpg" alt="公爵私人包廂">
+          <div class="gallery-caption">公爵私人包廂</div>
+        </div>
+        <div class="gallery-item" data-title="琥珀酒液與品飲杯" data-desc="堅持不經冷凝過濾、不添加焦糖調色，呈現最純粹的琥珀色澤。">
+          <img src="photo.png" alt="琥珀酒液與品飲杯">
+          <div class="gallery-caption">琥珀酒液與品飲杯</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 常見問題 FAQ -->
+    <section>
+      <div class="section-header">
+        <div class="section-eyebrow">FAQ</div>
+        <h2 class="section-title">常見問題</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>可以自帶酒嗎？開瓶費怎麼計算？</summary>
+          <p>歡迎自帶珍藏酒款與好友分享，每瓶酌收清潔與聞香杯服務費 NT$ 1,000（若於店內開瓶消費滿 NT$ 5,000 可折抵乙瓶開瓶費）。</p>
+        </details>
+        <details class="faq-item">
+          <summary>店內有提供佐酒餐點嗎？</summary>
+          <p>酒吧提供手工 75% 黑巧克力、綜合堅果、煙燻起司拼盤與歐式冷肉盤，皆由侍酒師依酒款風味推薦搭配。</p>
+        </details>
+        <details class="faq-item">
+          <summary>私人包廂預約需要預付訂金嗎？</summary>
+          <p>私人包廂低消為 NT$ 8,000／場，預約確認後需預付 NT$ 2,000 訂金；若於預約日前 48 小時通知改期或取消，訂金可全額退還。</p>
+        </details>
+      </div>
+    </section>
+
   </main>
 
   <footer class="container">
@@ -880,6 +985,13 @@
         const titleEl = item.querySelector('.item-name') || item.querySelector('strong') || item;
         lbTitle.textContent = titleEl.textContent.trim();
         lbDesc.textContent = item.textContent.trim() + ' — 歡迎至酒吧現場由侍酒師為您獻上專業品飲導覽。';
+        lbModal.classList.remove('hidden');
+      });
+    });
+    document.querySelectorAll('.gallery-item').forEach((card) => {
+      card.addEventListener('click', () => {
+        lbTitle.textContent = card.dataset.title || '';
+        lbDesc.textContent = card.dataset.desc || '';
         lbModal.classList.remove('hidden');
       });
     });
